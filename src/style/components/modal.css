@@ -121,6 +121,161 @@
   max-width: 60rem;
 }
 
+.blind {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.modal_role {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  font-size: var(--font-size-md);
+}
+.modal_role_row {
+  display: flex;
+  gap: var(--space-sm);
+}
+.modal_role dt {
+  flex-shrink: 0;
+  min-width: 4.8rem;
+  opacity: 0.5;
+}
+.modal_role dd {
+  color: var(--color-text-white);
+  opacity: 0.8;
+}
+
+.modal_placeholder,
+.modal_preparing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius-24);
+  color: rgba(255, 255, 255, 0.5);
+}
+.modal_placeholder {
+  width: 60rem;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+}
+.modal_preparing {
+  margin: 0 var(--inner-space) 10rem;
+  padding: var(--space-5xl) var(--space-md);
+}
+
+/* 상세 본문: 문제 정의 / 디자인 의도 / AI 활용 / 성과 */
+.modal_story {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6xl);
+  padding: 0 var(--inner-space) 12rem;
+}
+.modal_story_title {
+  margin-bottom: var(--space-md);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-600);
+  color: var(--color-text-white);
+}
+.modal_story_list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+.modal_story_list li {
+  position: relative;
+  padding-left: var(--space-md);
+  font-size: var(--font-size-md);
+  line-height: 1.6;
+  opacity: 0.8;
+}
+.modal_story_list li::before {
+  content: "";
+  position: absolute;
+  top: 1.3rem;
+  left: 0.4rem;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+.modal_story_block .modal_images {
+  margin-top: var(--space-xl);
+  padding: 0;
+}
+.modal_intents {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-md);
+}
+.modal_intent {
+  padding: var(--space-xl);
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-24);
+}
+.modal_intent_title {
+  margin-bottom: var(--space-md);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-500);
+  color: var(--color-text-white);
+}
+.modal_intent_info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.modal_intent_info div {
+  display: flex;
+  gap: var(--space-sm);
+}
+.modal_intent_info dt {
+  flex-shrink: 0;
+  min-width: 8rem;
+  opacity: 0.5;
+}
+.modal_intent_info dd {
+  opacity: 0.9;
+}
+.modal_intent .modal_story_list li {
+  font-size: var(--font-size-sm);
+}
+
+@media (max-width: 1024px) {
+  .modal_intents {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 768px) {
+  .modal_story {
+    gap: var(--space-4xl);
+    padding-bottom: var(--space-6xl);
+  }
+  .modal_story_title {
+    font-size: var(--font-size-xl);
+  }
+  .modal_story_list li,
+  .modal_role {
+    font-size: var(--font-size-sm);
+  }
+  .modal_intent {
+    padding: var(--space-lg);
+  }
+  .modal_intent_info div {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
 .modal_images {
   display: flex;
   flex-wrap: wrap;

@@ -3,21 +3,29 @@
   position: fixed;
   z-index: 999;
   left: 0;
-  top: 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  top: var(--space-sm);
   transition: 0.2s;
 }
-.header.scroll {
-  background-color: rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(50px);
-}
+/* 떠 있는 유리 캡슐 메뉴 */
 .header .menu {
-  height: var(--header-height);
+  width: fit-content;
+  height: 5.6rem;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
   display: flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-5xl);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px rgba(24, 12, 70, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(20px) saturate(160%);
   transition: 0.2s;
+}
+.header.scroll .menu {
+  background: rgba(255, 255, 255, 0.14);
 }
 .header .menu .list_item {
   display: flex;

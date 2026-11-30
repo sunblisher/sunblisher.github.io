@@ -11,6 +11,104 @@
 .hero .c_inner {
   height: 100%;
   position: relative;
+  z-index: 1;
+}
+
+/* 떠오르는 해: 아래에서 올라온 뒤 마우스를 따라 움직임 */
+.hero_sun {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero_sun_light {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 70vmax;
+  height: 70vmax;
+  margin: -35vmax 0 0 -35vmax;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 214, 170, 0.38) 0%,
+    rgba(255, 160, 150, 0.18) 35%,
+    transparent 68%
+  );
+  mix-blend-mode: screen;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: sunRise 2.4s cubic-bezier(0.22, 1, 0.36, 1) both,
+    sunBreath 6s 2.4s ease-in-out infinite;
+}
+@keyframes sunRise {
+  from {
+    opacity: 0;
+    translate: 0 45vh;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes sunBreath {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.08;
+  }
+}
+
+/* 흐릿한 글자 → 선명하게 */
+.hero_char {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(16px);
+  transform: translateY(18%);
+  animation: charFocus 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(0.3s + var(--i) * 0.09s);
+  transition: translate 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    text-shadow 0.4s ease;
+}
+@keyframes charFocus {
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+.hero_char:hover {
+  translate: 0 -8%;
+  text-shadow: 0 0 32px rgba(255, 220, 180, 0.8);
+}
+
+/* 동작 줄이기 설정: 이동 없이 흐림 → 선명, 빛은 페이드만 */
+@media (prefers-reduced-motion: reduce) {
+  .hero_char {
+    transform: none;
+    animation-name: charFocusStill;
+  }
+  .hero_char:hover {
+    translate: none;
+  }
+  .hero_sun_light {
+    animation: sunFade 2s both;
+  }
+}
+@keyframes charFocusStill {
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+@keyframes sunFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 .hero .textWrap {
   padding-bottom: var(--header-height);
@@ -25,9 +123,7 @@
   font-size: 20rem;
   font-weight: normal;
   line-height: 1;
-  transform: translateY(10%);
-  opacity: 0;
-  animation: fadeinUp 1s forwards;
+  opacity: 0.8;
   margin-bottom: var(--space-md);
   transition: 0.2s;
 }
@@ -40,12 +136,16 @@
 
 .hero .subText {
   font-size: var(--font-size-xl);
-  animation: fadein 0.7s 0.6s forwards;
+  animation: fadein 0.9s 1.2s forwards;
   opacity: 0;
+}
+.hero .subText {
+  /* 빛과 겹쳐도 읽히도록 대비 확보 */
+  text-shadow: 0 1px 16px rgba(40, 24, 90, 0.45);
 }
 @keyframes fadein {
   100% {
-    opacity: 0.6;
+    opacity: 0.92;
   }
 }
 
@@ -59,7 +159,7 @@
   align-items: center;
   gap: var(--space-xs);
   opacity: 0;
-  animation: fadeInScrollIndicator 1s 1.2s forwards;
+  animation: fadeInScrollIndicator 1s 2s forwards;
   color: rgba(255, 255, 255, 0.6);
 }
 
@@ -568,7 +668,9 @@
 }
 
 .project_tab {
-  padding: var(--space-xs) var(--space-md);
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: var(--space-xs) var(--space-sm);
   background-color: transparent;
   color: rgba(255, 255, 255, 0.6);
   border: none;
@@ -664,6 +766,12 @@
   line-height: 1.5;
   margin-top: var(--space-2xs);
   margin-bottom: var(--space-xs);
+  /* 2줄 초과 시 말줄임 (전체 내용은 상세에서 확인) */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
 }
 
 .project_card_badges {
@@ -706,6 +814,144 @@
 
 .project_card_type_personal {
   background-color: rgba(255, 255, 255, 0.08);
+}
+
+.project_card_type_graphic {
+  background-color: rgba(160, 106, 145, 0.4);
+}
+
+/* 카드 전체를 클릭 영역으로 확장 */
+.project_card {
+  position: relative;
+}
+.project_card_btn {
+  padding: 0;
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.project_card_btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-32);
+}
+.project_card_btn:focus-visible {
+  outline: none;
+}
+.project_card_btn:focus-visible::after {
+  outline: 2px solid var(--color-text-lighter);
+  outline-offset: 4px;
+}
+
+.project_card_placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-24);
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: var(--font-size-xs);
+}
+
+.project_card_live {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+  padding: 0 var(--space-2xs);
+  line-height: 2.4rem;
+  border-radius: var(--radius-full);
+  background-color: rgba(0, 0, 0, 0.35);
+  color: var(--color-text-lighter);
+  font-size: var(--font-size-3xs);
+  font-weight: var(--font-weight-500);
+  backdrop-filter: blur(8px);
+}
+.project_card_live::before {
+  content: "";
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-right: var(--space-3xs);
+  border-radius: 50%;
+  background-color: var(--color-success);
+  vertical-align: middle;
+}
+
+.project_group + .project_group {
+  margin-top: var(--space-7xl);
+}
+.project_group_title {
+  margin-bottom: var(--space-xl);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-500);
+  color: var(--color-text-lighter);
+}
+
+/* AI Workflow */
+.c_inner.ai_workflow {
+  margin-top: calc(var(--space-7xl) * 2);
+}
+.ai_card_title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-500);
+  color: var(--color-text-lighter);
+}
+.ai_card_judgment {
+  margin-top: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: var(--font-size-xs);
+  line-height: 1.5;
+  opacity: 0.85;
+}
+.ai_card_judgment strong {
+  display: block;
+  margin-bottom: var(--space-3xs);
+  font-weight: var(--font-weight-500);
+  opacity: 0.6;
+}
+/* Problem Solving */
+.c_inner.problem_solving {
+  margin-top: calc(var(--space-7xl) * 2);
+}
+.skill .right .cardList.problem_list {
+  grid-template-columns: 1fr;
+}
+.problem_context {
+  margin-bottom: var(--space-3xs);
+  font-size: var(--font-size-xs);
+  opacity: 0.6;
+}
+.problem_steps {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-md) var(--space-xl);
+  margin-top: var(--space-lg);
+}
+.problem_step dt {
+  margin-bottom: var(--space-3xs);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-500);
+  opacity: 0.6;
+}
+.problem_step dd {
+  line-height: 1.6;
+}
+@media (max-width: 1320px) {
+  .c_inner.ai_workflow,
+  .c_inner.problem_solving {
+    margin-top: var(--space-7xl);
+  }
+}
+@media (max-width: 768px) {
+  .problem_steps {
+    grid-template-columns: 1fr;
+  }
 }
 
 .project_card_tags {
@@ -816,6 +1062,10 @@
 
   .project_card_desc {
     font-size: var(--font-size-2xs);
+  }
+
+  .project_tabs {
+    gap: 0;
   }
 
   .project_tab {

@@ -1,0 +1,11 @@
+<svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="copilot_bg" x1="8" y1="8" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2870EA"/>
+<stop offset="0.5" stop-color="#7B4FE0"/>
+<stop offset="1" stop-color="#D9488F"/>
+</linearGradient>
+</defs>
+<rect x="8" y="8" width="34" height="34" rx="6" fill="url(#copilot_bg)"/>
+<text x="25" y="30" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Co</text>
+</svg>

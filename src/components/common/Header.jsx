@@ -129,7 +129,7 @@ function Header() {
             <span>Home</span>
           </li>
           <li className="list_item">
-            <span>Profill</span>
+            <span>Profile</span>
           </li>
           {/* <li className="list_item">
             <span>Skill</span>
