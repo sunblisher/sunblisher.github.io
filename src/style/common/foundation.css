@@ -1,0 +1,214 @@
+
+
+:root {
+  
+
+  
+  
+  --color-primary: var(--color-primary-500);
+  --color-primary-hover: var(--color-primary-400);
+  --color-primary-focus: var(--color-primary-600);
+
+  
+  --color-secondary: var(--color-secondary-500);
+  --color-secondary-hover: var(--color-secondary-400);
+  --color-secondary-focus: var(--color-secondary-600);
+
+  
+  --color-accent: var(--color-accent-500);
+  --color-accent-hover: var(--color-secondary-400);
+  --color-accent-focus: var(--color-secondary-600);
+
+  
+  --color-text-white: var(--color-white);
+  --color-text-lighter: var(--color-gray-300);
+  --color-text-light: var(--color-gray-400);
+  --color-text-mid: var(--color-gray-500);
+  --color-text-dark: var(--color-gray-700);
+  --color-text-darker: var(--color-gray-900);
+  --color-text-black: var(--color-black);
+  --color-text-placeholder: var(--color-gray-400);
+  --color-text-disabled: var(--color-gray-500);
+
+  
+  --color-base-white: var(--color-white);
+  --color-base-brand: var(--color-primary-500);
+  --color-base-lighter: var(--color-gray-50);
+  --color-base-light: var(--color-gray-100);
+  --color-base-mid: var(--color-gray-400);
+  --color-base-dark: var(--color-gray-600);
+  --color-base-darker: var(--color-gray-800);
+  --color-base-disabled: var(--color-gray-200);
+  --color-base-black: var(--color-black);
+
+  
+  --color-border-white: var(--color-white);
+  --color-border-brand: var(--color-primary-500);
+  --color-border-lighter: var(--color-gray-100);
+  --color-border-light: var(--color-gray-200);
+  --color-border-mid: var(--color-gray-400);
+  --color-border-dark: var(--color-gray-600);
+  --color-border-darker: var(--color-gray-800);
+  --color-border-black: var(--color-black);
+
+  
+  --color-icon-white: var(--color-white) !;
+  --color-icon-main: var(--color-gray-600);
+  --color-icon-sub: var(--color-gray-400);
+  --color-icon-disabled: var(--color-gray-200);
+  --color-icon-black: var(--color-black);
+
+  
+  --inner-space: var(--space-xl);
+
+  
+  --header-height: 8rem;
+}
+@media screen and (max-width: 768px) {
+  :root {
+    --inner-space: var(--space-md);
+    --header-height: 6.4rem;
+  }
+}
+
+
+html {
+  font-size: 10px;
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+
+body {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 1.6rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--color-text-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+
+
+
+@font-face {
+  font-family: "Gemola";
+  src: url("../../assets/font/Gemola.woff2") format("woff2"),
+    url("../../assets/font/Gemola.woff") format("woff");
+}
+
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-weight: var(--font-weight-700);
+  line-height: 1.4;
+  color: var(--color-foreground);
+  overflow-wrap: break-word;
+}
+
+h1 {
+  font-size: var(--font-size-4xl);
+}
+
+h2 {
+  font-size: var(--font-size-3xl);
+}
+
+h3 {
+  font-size: var(--font-size-2xl);
+}
+
+
+
+
+strong,
+b {
+  font-weight: var(--font-weight-700);
+}
+
+em,
+i {
+  font-style: italic;
+}
+
+
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  color: var(--color-foreground);
+  background-color: var(--color-input);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-6);
+  padding: var(--space-2xs) var(--space-xs);
+  transition: border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--color-ring);
+  box-shadow: 0 0 0 3px rgb(var(--color-ring) / 0.1);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-muted-foreground);
+}
+
+
+
+button {
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  color: var(--color-foreground);
+  background-color: transparent;
+  border: 1px solid var(--color-border);
+  padding: var(--space-2xs) var(--space-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-6);
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+
+.block {
+  display: block;
+}
+.mgTop {
+  margin-top: 10rem;
+}
